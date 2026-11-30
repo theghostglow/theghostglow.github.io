@@ -1,6 +1,6 @@
 ---
 title: Pitch like it's CAT
-description: An exam I barely prepared for turned out to be a good template for a pitch.
+description: Three sections, one pitch, and an unexpected connection
 pubDate: 2026-11-30
 category: startups
 ---

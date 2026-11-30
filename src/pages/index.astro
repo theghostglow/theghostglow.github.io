@@ -22,27 +22,27 @@ import Base from '../layouts/Base.astro';
 	<dl class="abc">
 		<div>
 			<dt>A</dt>
-			<dd>Access is earned, not given.</dd>
+			<dd>Access, earned through trust.</dd>
 		</div>
 		<div>
 			<dt>B</dt>
-			<dd>Built on boundaries, backed by self-respect.</dd>
+			<dd>Boundaries, built on mutual respect.</dd>
 		</div>
 		<div>
 			<dt>C</dt>
 			<dd>
-				For people who don&rsquo;t understand A or B{' '}
-				<small>(usually ends with <em>s</em>).</small>
+				Common courtesy. Surprisingly underrated.
 			</dd>
 		</div>
 	</dl>
+	<p>There&rsquo;s a D, too, for anyone who ignores ABC (ends in s).</p>
 	<p>
 		Off-script, I like sitting with my own thoughts, dissecting businesses, exploring quant finance,
-		or playing some sport. But nothing beats having a good time with a tight circle of friends.
+		or playing sports. On the flip side, nothing beats the simpler things&mdash;good music, a gym
+		session, and losing track of time with a tight circle of friends.
 	</p>
 	<p>
-		I don&rsquo;t have the full map yet, and that&rsquo;s part of the thrill. Maybe this is how I find
-		my <a href="https://en.wikipedia.org/wiki/Ikigai">ikigai</a>.
+		I don&rsquo;t have the full map yet, and that&rsquo;s part of the thrill. Let's see where this goes . . .
 	</p>
 	<p>Welcome to <a href="/blog/"><span class="glow">ghostglow blog</span></a></p>
 </Base>
@@ -56,6 +56,10 @@ import Base from '../layouts/Base.astro';
 		margin: 0.75rem 0;
 		text-wrap: pretty; /* no lone words on the last line */
 		font-style: italic;
+	}
+	/* An underline would glow too and make this link look brighter. */
+	a:has(> .glow) {
+		text-decoration: none;
 	}
 	/* Keeps a page heading for screen readers and search engines. */
 	.sr-only {

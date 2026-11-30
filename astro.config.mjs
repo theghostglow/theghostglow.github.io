@@ -32,6 +32,12 @@ export default defineConfig({
 						display: 'swap',
 					},
 					{
+						src: ['./src/assets/fonts/atkinson-italic.woff2'],
+						weight: 400,
+						style: 'italic',
+						display: 'swap',
+					},
+					{
 						src: ['./src/assets/fonts/atkinson-bold.woff'],
 						weight: 700,
 						style: 'normal',
