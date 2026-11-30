@@ -1,0 +1,20 @@
+---
+import PostList from '../../components/PostList.astro';
+import { CATEGORIES, type Category } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+	return Object.keys(CATEGORIES).map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category as Category;
+const { label, description } = CATEGORIES[category];
+const posts = (await getPosts()).filter((post) => post.data.category === category);
+---
+
+<Base title={label} description={description}>
+	<h1>{label}</h1>
+	<p>{description}</p>
+	<PostList posts={posts} />
+</Base>

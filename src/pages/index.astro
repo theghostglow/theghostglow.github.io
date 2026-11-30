@@ -1,0 +1,28 @@
+---
+import PostList from '../components/PostList.astro';
+import { CATEGORIES, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = (await getPosts()).slice(0, 10);
+---
+
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<h1 class="glow">{SITE_TITLE}</h1>
+	<p>{SITE_DESCRIPTION}</p>
+	<p class="categories">
+		{Object.entries(CATEGORIES).map(([slug, c]) => <a href={`/category/${slug}/`}>{c.label}</a>)}
+	</p>
+	<PostList posts={posts} />
+</Base>
+<style>
+	.categories {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin-bottom: 2rem;
+	}
+	.glow {
+		text-shadow: var(--glow);
+	}
+</style>

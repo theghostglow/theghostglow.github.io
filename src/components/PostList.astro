@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES } from '../consts';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 && <p class="empty">Nothing published here yet.</p>}
+<ul>
+	{
+		posts.map(({ id, data }) => (
+			<li>
+				<a href={`/blog/${id}/`}>{data.title}</a>
+				<p>{data.description}</p>
+				<small>
+					<FormattedDate date={data.pubDate} /> &middot;{' '}
+					<a href={`/category/${data.category}/`}>{CATEGORIES[data.category].label}</a>
+					{data.draft && ' · Draft'}
+				</small>
+			</li>
+		))
+	}
+</ul>
+<style>
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		padding: 1.25rem 0;
+		border-top: 1px solid var(--line);
+	}
+	li > a {
+		color: var(--text);
+		font-size: 1.2rem;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	li > a:hover {
+		color: var(--accent);
+	}
+	li p {
+		margin: 0.25rem 0;
+	}
+	small,
+	.empty {
+		color: var(--muted);
+	}
+</style>

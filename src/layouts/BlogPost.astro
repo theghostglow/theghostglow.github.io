@@ -1,0 +1,31 @@
+---
+import 'katex/dist/katex.min.css';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import { CATEGORIES, SITE_AUTHOR } from '../consts';
+import Base from './Base.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, category, draft } = Astro.props;
+---
+
+<Base title={title} description={description} type="article">
+	<article>
+		<h1>{title}</h1>
+		<p class="meta">
+			{SITE_AUTHOR} &middot; <FormattedDate date={pubDate} /> &middot;{' '}
+			<a href={`/category/${category}/`}>{CATEGORIES[category].label}</a>
+			{draft && ' · Draft'}
+			{updatedDate && <> &middot; Updated <FormattedDate date={updatedDate} /></>}
+		</p>
+		<slot />
+	</article>
+</Base>
+<style>
+	.meta {
+		margin-bottom: 2rem;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+</style>
