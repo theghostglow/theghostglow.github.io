@@ -5,10 +5,9 @@ import HeaderLink from './HeaderLink.astro';
 
 <header>
 	<nav aria-label="Main">
-		<a class="brand" href="/">{SITE_TITLE}</a>
+		<a class="brand glow" href="/">{SITE_TITLE}</a>
 		<div class="links">
 			<HeaderLink href="/blog/">Blog</HeaderLink>
-			<HeaderLink href="/about/">About</HeaderLink>
 		</div>
 	</nav>
 </header>
@@ -20,13 +19,12 @@ import HeaderLink from './HeaderLink.astro';
 		gap: 1rem;
 		max-width: var(--measure);
 		margin: 0 auto;
-		padding: 1.5rem 1rem;
+		padding: 1.5rem 1rem 1rem;
 	}
 	.brand {
-		color: var(--text);
+		font-size: 1.5rem;
 		font-weight: 700;
 		text-decoration: none;
-		text-shadow: var(--glow);
 	}
 	.links {
 		display: flex;

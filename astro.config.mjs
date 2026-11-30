@@ -4,14 +4,17 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
+import { rehypeGlow } from './src/lib/glow.mjs';
 
 export default defineConfig({
 	site: 'https://theghostglow.github.io',
 	integrations: [sitemap()],
+	// The home page replaced the About page and the Hello post.
+	redirects: { '/about': '/', '/blog/hello': '/' },
 	markdown: {
 		processor: unified({
 			remarkPlugins: [remarkMath],
-			rehypePlugins: [rehypeKatex],
+			rehypePlugins: [rehypeKatex, rehypeGlow],
 		}),
 	},
 	fonts: [

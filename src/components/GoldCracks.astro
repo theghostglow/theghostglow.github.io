@@ -1,0 +1,71 @@
+---
+// Kintsugi: broken things, mended with gold. Purely decorative.
+import { crack } from '../lib/cracks';
+
+const seams = [
+	{ name: 'top-right', d: crack(11, [520, -5], [200, 540], 7, 5) },
+	{ name: 'bottom-left', d: crack(29, [-5, 560], [370, 120], 7, 5) },
+	{ name: 'left', d: crack(47, [-5, 40], [300, 330], 4.5, 3) },
+];
+---
+
+<div class="cracks" aria-hidden="true">
+	{
+		seams.map(({ name, d }) => (
+			<svg class={name} viewBox="0 0 520 560" fill="none">
+				<defs>
+					<linearGradient id={`gold-${name}`} x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0" stop-color="#8a6420" />
+						<stop offset=".3" stop-color="#f3d78a" />
+						<stop offset=".55" stop-color="#b98a33" />
+						<stop offset=".8" stop-color="#ffe9ab" />
+						<stop offset="1" stop-color="#946b22" />
+					</linearGradient>
+				</defs>
+				<path d={d} fill={`url(#gold-${name})`} />
+			</svg>
+		))
+	}
+</div>
+<style>
+	.cracks {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+		pointer-events: none;
+	}
+	svg {
+		position: absolute;
+		width: clamp(220px, 34vw, 560px);
+		opacity: 0.8;
+		filter: drop-shadow(0 0 5px rgb(230 185 90 / 35%));
+	}
+	.top-right {
+		top: 0;
+		right: 0;
+	}
+	.bottom-left {
+		bottom: 0;
+		left: 0;
+	}
+	.left {
+		top: 4vh;
+		left: 0;
+		width: clamp(160px, 20vw, 340px);
+	}
+	/* Seams pass behind text on narrow screens, so keep them few and faint. */
+	@media (max-width: 1100px) {
+		svg {
+			opacity: 0.32;
+		}
+		.left {
+			display: none;
+		}
+	}
+	@media print {
+		.cracks {
+			display: none;
+		}
+	}
+</style>

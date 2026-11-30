@@ -1,15 +1,16 @@
 ---
+import Glow from './Glow.astro';
 import { SITE_AUTHOR } from '../consts';
 ---
 
 <footer>
-	&copy; {new Date().getFullYear()} {SITE_AUTHOR} &middot; <a href="/rss.xml">RSS</a>
+	&copy; {new Date().getFullYear()} <Glow text={SITE_AUTHOR} /> &middot; <a href="/rss.xml">RSS</a>
 </footer>
 <style>
 	footer {
 		max-width: var(--measure);
 		margin: 0 auto;
-		padding: 2rem 1rem 4rem;
+		padding: 1rem 1rem 1.5rem;
 		color: var(--muted);
 		font-size: 0.85rem;
 	}

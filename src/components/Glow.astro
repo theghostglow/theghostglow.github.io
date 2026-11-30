@@ -1,0 +1,12 @@
+---
+// Renders text with every mention of the blog's name glowing.
+import { GLOW } from '../lib/glow.mjs';
+
+interface Props {
+	text: string;
+}
+
+const parts = Astro.props.text.split(GLOW).filter(Boolean);
+---
+
+{parts.map((part) => (/^(?:the)?ghostglow$/i.test(part) ? <span class="glow">{part}</span> : part))}

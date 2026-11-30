@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { CATEGORIES } from '../consts';
+import Glow from './Glow.astro';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
@@ -15,8 +16,8 @@ const { posts } = Astro.props;
 	{
 		posts.map(({ id, data }) => (
 			<li>
-				<a href={`/blog/${id}/`}>{data.title}</a>
-				<p>{data.description}</p>
+				<a href={`/blog/${id}/`}><Glow text={data.title} /></a>
+				<p><Glow text={data.description} /></p>
 				<small>
 					<FormattedDate date={data.pubDate} /> &middot;{' '}
 					<a href={`/category/${data.category}/`}>{CATEGORIES[data.category].label}</a>

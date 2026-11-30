@@ -2,6 +2,7 @@
 import 'katex/dist/katex.min.css';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
+import Glow from '../components/Glow.astro';
 import { CATEGORIES, SITE_AUTHOR } from '../consts';
 import Base from './Base.astro';
 
@@ -12,9 +13,9 @@ const { title, description, pubDate, updatedDate, category, draft } = Astro.prop
 
 <Base title={title} description={description} type="article">
 	<article>
-		<h1>{title}</h1>
+		<h1><Glow text={title} /></h1>
 		<p class="meta">
-			{SITE_AUTHOR} &middot; <FormattedDate date={pubDate} /> &middot;{' '}
+			<Glow text={SITE_AUTHOR} /> &middot; <FormattedDate date={pubDate} /> &middot;{' '}
 			<a href={`/category/${category}/`}>{CATEGORIES[category].label}</a>
 			{draft && ' · Draft'}
 			{updatedDate && <> &middot; Updated <FormattedDate date={updatedDate} /></>}

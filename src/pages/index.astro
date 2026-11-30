@@ -1,28 +1,122 @@
 ---
-import PostList from '../components/PostList.astro';
-import { CATEGORIES, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Glow from '../components/Glow.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
-import { getPosts } from '../lib/posts';
-
-const posts = (await getPosts()).slice(0, 10);
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<h1 class="glow">{SITE_TITLE}</h1>
-	<p>{SITE_DESCRIPTION}</p>
-	<p class="categories">
-		{Object.entries(CATEGORIES).map(([slug, c]) => <a href={`/category/${slug}/`}>{c.label}</a>)}
+	<h1 class="sr-only">{SITE_TITLE}</h1>
+	<p>
+		If you&rsquo;re reading this, you&rsquo;ve taken interest in <strong><Glow text="ghostglow" /></strong>.
 	</p>
-	<PostList posts={posts} />
+	<p>
+		I&rsquo;m building a life worth putting on screen, and the rough cut so far has had its fair
+		share of plot twists. I&rsquo;ve taken my hits, owned my mistakes, and realized that life
+		is a game.
+	</p>
+	<p>
+		I draw inspiration from the golden seams of <a href="https://en.wikipedia.org/wiki/Kintsugi">kintsugi</a>,
+		where cracks are highlighted rather than hidden.
+	</p>
+	<p>I live by a simple set of ABCs:</p>
+	<dl class="abc">
+		<div>
+			<dt>A</dt>
+			<dd>Always keep smiling, come what may.</dd>
+		</div>
+		<div>
+			<dt>B</dt>
+			<dd>Boundaries before peace, always.</dd>
+		</div>
+		<div>
+			<dt>C</dt>
+			<dd>
+				Reserved for people who don&rsquo;t understand A or B{' '}
+				<small>(and usually ends with an <em>s</em>).</small>
+			</dd>
+		</div>
+	</dl>
+	<p>
+		Off-script, I like sitting with my own thoughts, dissecting businesses, exploring quant finance,
+		or playing some sport. But nothing beats having a good time with a tight circle of friends.
+	</p>
+	<p>
+		I don&rsquo;t have the full map yet, and that&rsquo;s part of the thrill. Maybe this is how I find
+		my <a href="https://en.wikipedia.org/wiki/Ikigai">ikigai</a>.
+	</p>
+	<p>Welcome to <a href="/blog/"><Glow text="ghostglow" /></a></p>
 </Base>
 <style>
-	.categories {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem;
-		margin-bottom: 2rem;
+	p,
+	.abc {
+		font-size: 17px;
+		line-height: 1.6;
 	}
-	.glow {
-		text-shadow: var(--glow);
+	p {
+		margin: 0.75rem 0;
+		text-wrap: pretty; /* no lone words on the last line */
+		font-style: italic;
+	}
+	/* Keeps a page heading for screen readers and search engines. */
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.sr-only + p {
+		margin-top: 0;
+	}
+	.abc {
+		display: grid;
+		gap: 0.3rem;
+		margin: 0.6rem 0 0.9rem;
+	}
+	.abc div {
+		display: grid;
+		grid-template-columns: 1.75rem 1fr;
+		gap: 0.6rem;
+		align-items: center;
+	}
+	/* Each letter is broken once and mended with a seam of gold. */
+	.abc dt {
+		--seam: 115deg;
+		font-size: 1.9rem;
+		font-weight: 700;
+		line-height: 1;
+		text-align: center;
+		color: transparent;
+		background: linear-gradient(var(--seam), #fff 46%, #b98a33 46%, #f0cf7c 50%, #b98a33 54%, #fff 54%);
+		background-clip: text;
+		-webkit-background-clip: text;
+	}
+	.abc div:nth-child(2) dt {
+		--seam: 62deg;
+	}
+	.abc div:nth-child(3) dt {
+		--seam: 160deg;
+	}
+	.abc dd {
+		margin: 0;
+		font-style: italic;
+		line-height: 1.45;
+	}
+	.abc small {
+		color: var(--muted);
+		font-size: 0.9em;
+	}
+	.abc em {
+		color: #fff;
+		font-style: normal;
+		font-weight: 700;
+	}
+	@media (forced-colors: active) {
+		.abc dt {
+			color: CanvasText;
+			background: none;
+		}
 	}
 </style>
