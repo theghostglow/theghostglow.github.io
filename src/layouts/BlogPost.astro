@@ -12,8 +12,9 @@ const { title, description, pubDate, updatedDate, category, draft } = Astro.prop
 ---
 
 <Base title={title} description={description} type="article">
-	<article>
+	<article class="post">
 		<h1><Glow text={title} /></h1>
+		<p class="subtitle"><Glow text={description} /></p>
 		<p class="meta">
 			<Glow text={SITE_AUTHOR} /> &middot; <FormattedDate date={pubDate} /> &middot;{' '}
 			<a href={`/category/${category}/`}>{CATEGORIES[category].label}</a>
@@ -24,6 +25,11 @@ const { title, description, pubDate, updatedDate, category, draft } = Astro.prop
 	</article>
 </Base>
 <style>
+	h1 + .subtitle {
+		margin: 0.6rem 0 0.75rem;
+		color: #cfd6d1;
+		line-height: 1.5;
+	}
 	h1 {
 		font-weight: 400;
 		font-style: italic;
@@ -31,6 +37,6 @@ const { title, description, pubDate, updatedDate, category, draft } = Astro.prop
 	.meta {
 		margin-bottom: 2rem;
 		color: var(--muted);
-		font-size: 0.9rem;
+		font-size: 0.8em;
 	}
 </style>

@@ -64,7 +64,7 @@ code {
 	padding: 0.1em 0.3em;
 	background: var(--surface);
 	border-radius: 4px;
-	font-size: 0.9em;
+	font-size: 0.88em;
 }
 pre {
 	padding: 1rem;
@@ -93,4 +93,170 @@ hr {
 	padding: 0.25rem 0;
 	overflow-x: auto;
 	overflow-y: hidden;
+}
+/* Screenshots and session excerpts in posts share one frame. */
+article img {
+	display: block;
+	margin: 1.5rem auto 0;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+}
+.terminal {
+	margin: 1.5rem 0 0;
+	padding: 0.9rem 1rem;
+	background: #191a1b;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	font-family: ui-monospace, Consolas, monospace;
+	font-size: 0.88em;
+	line-height: 1.55;
+	color: #cfd6d1;
+}
+.terminal p {
+	margin: 0;
+}
+.terminal .reply::before {
+	content: '●  ';
+}
+.caption {
+	margin-top: 0.5rem;
+	color: var(--muted);
+	font-size: 0.8em;
+	font-style: italic;
+	text-align: center;
+}
+table {
+	width: fit-content;
+	max-width: 100%;
+	margin: 1rem 0 1.25rem;
+	padding: 0.35rem 1rem;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	border-collapse: collapse;
+	font-size: 0.88em;
+	line-height: 1.4;
+}
+th,
+td {
+	padding: 0.4rem 1.5rem 0.4rem 0;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+th:last-child,
+td:last-child {
+	padding-right: 0;
+}
+tr:last-child td {
+	border-bottom: 0;
+}
+td:first-child {
+	color: var(--muted);
+}
+th {
+	color: var(--muted);
+	font-weight: 400;
+	font-size: 0.8em;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+/* ---- Post typography: kintsugi accents on a dark page ---- */
+.post {
+	--gold: #d9b25f;
+	--gold-seam: linear-gradient(90deg, #b98a33, #f0cf7c 50%, #b98a33);
+}
+/* Opening paragraph reads as a lead. */
+.post .meta + p {
+	color: #f2f5f3;
+}
+.post h2 {
+	margin: 2.75rem 0 0.9rem;
+	font-size: 1.4em;
+	font-weight: 400;
+	font-style: italic;
+}
+/* A short gold seam above each section heading. */
+.post h2::before {
+	content: '';
+	display: block;
+	width: 2.5rem;
+	height: 2px;
+	margin-bottom: 0.8rem;
+	background: var(--gold-seam);
+	border-radius: 1px;
+}
+.post blockquote {
+	margin: 1.5rem 0;
+	padding: 0.9rem 1.1rem;
+	background: var(--surface);
+	border-left: 2px solid var(--gold);
+	border-radius: 0 8px 8px 0;
+	color: #cfd6d1;
+}
+.post blockquote p {
+	margin: 0;
+}
+/* Rules as a stack of cards, each with a gold label. */
+.rules {
+	display: grid;
+	gap: 0.75rem;
+	margin: 1.25rem 0;
+}
+.rules p {
+	margin: 0;
+	padding: 0.9rem 1.1rem;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-left: 2px solid var(--gold);
+	border-radius: 0 8px 8px 0;
+}
+.rules strong {
+	display: block;
+	margin-bottom: 0.2rem;
+	color: var(--gold);
+	font-size: 0.72em;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.post pre {
+	margin: 1.5rem 0;
+	padding: 1.1rem 1.25rem;
+	border: 1px solid var(--line);
+}
+/* Window dots make the session excerpt read as a terminal. */
+.terminal::before {
+	content: '';
+	display: block;
+	width: 8px;
+	height: 8px;
+	margin-bottom: 0.75rem;
+	border-radius: 50%;
+	background: #5b5f62;
+	box-shadow: 14px 0 #5b5f62, 28px 0 #5b5f62;
+}
+/* The last paragraph is the conclusion: centred between two gold seams. */
+.post > p:last-of-type {
+	max-width: 34em;
+	margin: 3rem auto 0.5rem;
+	font-size: 1.15em;
+	font-style: italic;
+	line-height: 1.6;
+	text-align: center;
+	text-wrap: balance;
+	color: #f2f5f3;
+}
+.post > p:last-of-type::before,
+.post > p:last-of-type::after {
+	content: '';
+	display: block;
+	width: 3rem;
+	height: 2px;
+	margin: 0 auto 1.25rem;
+	background: var(--gold-seam);
+	border-radius: 1px;
+}
+.post > p:last-of-type::after {
+	margin: 1.25rem auto 0;
 }
