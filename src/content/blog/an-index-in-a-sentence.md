@@ -11,7 +11,7 @@ To fix these, I’ve been building an index backtesting engine with Claude aroun
 
 ## Built-In Discipline: The Three Pillars
 
-Instead of writing a fresh script per strategy, the engine runs on three primitives:
+Instead of writing a fresh script per strategy, the engine runs on three pillars:
 
 <div class="rules">
 
@@ -23,7 +23,7 @@ Instead of writing a fresh script per strategy, the engine runs on three primiti
 
 </div>
 
-*"Correctness lives in the infrastructure, not individual strategy scripts."*
+*Correctness lives in the infrastructure, not individual strategy scripts.*
 
 ## From Sentence to Code
 
