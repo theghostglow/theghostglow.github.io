@@ -236,27 +236,41 @@ th {
 	background: #5b5f62;
 	box-shadow: 14px 0 #5b5f62, 28px 0 #5b5f62;
 }
-/* The last paragraph is the conclusion: centred between two gold seams. */
+/* The last paragraph is the conclusion: glowing white text between two thin white lines. */
 .post > p:last-of-type {
-	max-width: 34em;
-	margin: 3rem auto 0.5rem;
+	position: relative;
+	margin: 3rem 0 1rem;
+	padding: 1.6rem clamp(1rem, 5vw, 2rem);
 	font-size: 1.15em;
-	font-style: italic;
-	line-height: 1.6;
+	line-height: 1.5;
 	text-align: center;
 	text-wrap: balance;
-	color: #f2f5f3;
+	/* White like the "ghostglow" name, with a fainter glow. */
+	font-style: italic;
+	color: #fff;
+	text-shadow:
+		0 0 0.18em rgb(255 255 255 / 20%),
+		0 0 0.6em rgb(255 255 255 / 20%);
+}
+/* Gold kintsugi seams run down both sides, joining the top and bottom lines. */
+.post > p:last-of-type {
+	background:
+		url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8%200%20L5%2012%20L10%2024%20L6%2036%20L11%2047%20L4%2060%20L9%2072%20L5%2085%20L8%20100%20M11%2047%20L15%2053%20M5%2085%20L1%2091%22%20fill%3D%22none%22%20stroke%3D%22rgba%28240%2C207%2C124%2C0.18%29%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cpath%20d%3D%22M8%200%20L5%2012%20L10%2024%20L6%2036%20L11%2047%20L4%2060%20L9%2072%20L5%2085%20L8%20100%20M11%2047%20L15%2053%20M5%2085%20L1%2091%22%20fill%3D%22none%22%20stroke%3D%22%23d9b25f%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E") left center / 16px 100% no-repeat,
+		url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8%200%20L11%2011%20L6%2023%20L10%2035%20L5%2049%20L12%2061%20L7%2074%20L11%2087%20L8%20100%20M5%2049%20L1%2055%20M7%2074%20L15%2079%22%20fill%3D%22none%22%20stroke%3D%22rgba%28240%2C207%2C124%2C0.18%29%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cpath%20d%3D%22M8%200%20L11%2011%20L6%2023%20L10%2035%20L5%2049%20L12%2061%20L7%2074%20L11%2087%20L8%20100%20M5%2049%20L1%2055%20M7%2074%20L15%2079%22%20fill%3D%22none%22%20stroke%3D%22%23d9b25f%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E") right center / 16px 100% no-repeat;
 }
 .post > p:last-of-type::before,
 .post > p:last-of-type::after {
 	content: '';
-	display: block;
-	width: 3rem;
-	height: 2px;
-	margin: 0 auto 1.25rem;
-	background: var(--gold-seam);
-	border-radius: 1px;
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: rgb(255 255 255 / 85%);
+	box-shadow: 0 0 6px rgb(255 255 255 / 30%), 0 0 14px rgb(255 255 255 / 10%);
+}
+.post > p:last-of-type::before {
+	top: 0;
 }
 .post > p:last-of-type::after {
-	margin: 1.25rem auto 0;
+	bottom: 0;
 }

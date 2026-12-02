@@ -68,4 +68,4 @@ The real test is the prefix check. Weights set at today’s close earn tomorrow�
 
 Constraints buy trust, not omniscience. A genuinely new idea, like a carry strategy, still requires new code. Roughly fifteen lines, though, contained inside one isolated, testable component without touching the rest of the engine. Most of it can be Claude-generated once you supply the formulae. Still, data quality and strategy validation matter—the engine doesn’t solve those for you. It won’t catch restated data, and it can’t stop you from trying a hundred sentences and keeping the luckiest. Cheap backtests make each test honest, not the search.
 
-"A good backtest shouldn’t need a quant to write it, only one to think of it. The sentence is yours; the accuracy belongs to the engine."
+A good backtest shouldn’t need a quant to write it, only one to think of it. The sentence is yours; the accuracy belongs to the engine.
